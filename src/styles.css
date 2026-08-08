@@ -1,0 +1,345 @@
+:root {
+    --bg: #f4f7fb;
+    --panel: #ffffff;
+    --text: #172033;
+    --muted: #6b7280;
+    --border: #dce2ea;
+    --primary: #3157d5;
+    --primary-dark: #2444ae;
+    --danger: #d64545;
+    --success: #23844c;
+    --shadow: 0 8px 25px rgba(23, 32, 51, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.react-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    padding: 40px 7%;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+}
+
+.react-header h1 {
+    margin: 5px 0;
+    font-size: 42px;
+}
+
+.react-header p {
+    margin: 8px 0 0;
+    color: var(--muted);
+}
+
+.eyebrow {
+    color: var(--primary) !important;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.react-nav {
+    display: flex;
+    gap: 10px;
+}
+
+.react-nav a {
+    text-decoration: none;
+    color: var(--text);
+    padding: 10px 15px;
+    border-radius: 8px;
+}
+
+.react-nav a:hover {
+    background: var(--bg);
+}
+
+.react-nav a.active {
+    background: var(--primary);
+    color: white;
+}
+
+.react-container {
+    width: min(1100px, 92%);
+    margin: 35px auto;
+}
+
+.react-panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: var(--shadow);
+}
+
+.react-panel h2 {
+    margin-top: 0;
+}
+
+.react-panel p {
+    line-height: 1.6;
+    color: var(--muted);
+}
+
+.react-link {
+    display: inline-block;
+    text-decoration: none;
+    margin-top: 15px;
+}
+
+.primary {
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 11px 17px;
+}
+
+.primary:hover {
+    background: var(--primary-dark);
+}
+
+.delete-btn {
+    background: var(--danger);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 11px 17px;
+}
+
+.delete-btn:hover {
+    opacity: 0.85;
+}
+
+.edit-btn {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    text-decoration: none;
+    border-radius: 9px;
+    padding: 11px 17px;
+}
+
+.edit-btn:hover {
+    opacity: 0.85;
+}
+
+.react-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.react-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.react-controls input,
+.react-controls select {
+    padding: 11px 13px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--panel);
+    color: var(--text);
+    outline: none;
+}
+
+.react-controls input:focus,
+.react-controls select:focus {
+    border-color: var(--primary);
+}
+
+.react-task-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.react-task-card {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    background: var(--panel);
+    transition: 0.2s ease;
+}
+
+.react-task-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+}
+
+.react-task-card h3 {
+    margin-top: 0;
+}
+
+.task-description {
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.task-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 15px 0;
+}
+
+.badge {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: #eef2ff;
+    color: #374151;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.task-actions {
+    display: flex;
+    gap: 8px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border);
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.empty {
+    text-align: center;
+    padding: 35px;
+}
+
+.not-found {
+    text-align: center;
+}
+
+.not-found h2 {
+    font-size: 60px;
+    margin-bottom: 10px;
+}
+
+@media (max-width: 800px) {
+    .react-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .react-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .react-controls {
+        flex-direction: column;
+    }
+
+    .react-task-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 500px) {
+    .react-header {
+        padding: 30px 5%;
+    }
+
+    .react-header h1 {
+        font-size: 34px;
+    }
+
+    .react-nav {
+        flex-wrap: wrap;
+    }
+
+    .react-container {
+        width: 94%;
+    }
+
+    .react-panel {
+        padding: 20px;
+    }
+
+    .task-actions {
+        flex-direction: column;
+    }
+}
+
+.task-form {
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--panel);
+    color: var(--text);
+    outline: none;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: var(--primary);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.form-error {
+    margin: 6px 0 0 !important;
+    color: var(--danger) !important;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
