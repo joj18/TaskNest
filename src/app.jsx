@@ -53,6 +53,7 @@ const initialTasks = [
 ];
 
 function Layout() {
+    const [menuOpen, setMenuOpen] = useState(false);
     return (
         <>
             <header className="react-header">
@@ -68,16 +69,25 @@ function Layout() {
                     </p>
                 </div>
 
-                <nav className="react-nav">
-                    <NavLink to="/">
+                <button
+                    className="menu-toggle"
+                    type="button"
+                    onClick={() => setMenuOpen(!menuOpen)}
+                    aria-label="Toggle navigation menu"
+                >
+                    ☰
+                </button>
+
+                <nav className={`react-nav ${menuOpen ? "menu-open" : ""}`}>
+                    <NavLink to="/" onClick={() => setMenuOpen(false)}>
                         Home
                     </NavLink>
 
-                    <NavLink to="/tasks">
+                    <NavLink to="/tasks" onClick={() => setMenuOpen(false)}>
                         Tasks
                     </NavLink>
 
-                    <NavLink to="/about">
+                    <NavLink to="/about" onClick={() => setMenuOpen(false)}>
                         About
                     </NavLink>
                 </nav>
@@ -382,7 +392,7 @@ function TaskCard({
     onEdit
 }) {
     return (
-        <article className="react-task-card">
+        <article className={`react-task-card priority-${task.priority.toLowerCase()}`}>
             <h3>{task.title}</h3>
 
             <p className="task-description">

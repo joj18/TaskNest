@@ -1,14 +1,14 @@
 :root {
-    --bg: #f4f7fb;
+    --bg: #f7f5ff;
     --panel: #ffffff;
-    --text: #172033;
-    --muted: #6b7280;
-    --border: #dce2ea;
-    --primary: #3157d5;
-    --primary-dark: #2444ae;
-    --danger: #d64545;
-    --success: #23844c;
-    --shadow: 0 8px 25px rgba(23, 32, 51, 0.08);
+    --text: #25233a;
+    --muted: #77738c;
+    --border: #e5e0f2;
+    --primary: #7567d8;
+    --primary-dark: #5d50bd;
+    --danger: #e26d7a;
+    --success: #55a982;
+    --shadow: 0 10px 30px rgba(82, 70, 130, 0.10);
 }
 
 * {
@@ -196,6 +196,14 @@ button {
     margin-top: 0;
 }
 
+.react-task-card button,
+.react-task-card a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
 .task-description {
     color: var(--muted);
     line-height: 1.5;
@@ -341,5 +349,86 @@ button {
     .form-row {
         grid-template-columns: 1fr;
         gap: 0;
+    }
+}
+
+.priority-high {
+    border-left: 6px solid #e26d7a;
+    background: #fff1f3;
+}
+
+.priority-medium {
+    border-left: 6px solid #e5a84b;
+    background: #fff8e8;
+}
+
+.priority-low {
+    border-left: 6px solid #55a982;
+    background: #effaf4;
+}
+
+.menu-toggle {
+    display: none;
+    border: none;
+    background: transparent;
+    font-size: 1.8rem;
+    cursor: pointer;
+    padding: 6px 10px;
+}
+
+@media (max-width: 700px) {
+    .menu-toggle {
+        display: block;
+        margin-left: auto;
+    }
+
+    .react-nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 12px;
+    }
+
+    .react-nav.menu-open {
+        display: flex;
+    }
+
+    .react-nav a {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+.menu-toggle {
+    display: none;
+    border: none;
+    background: transparent;
+    font-size: 1.8rem;
+    cursor: pointer;
+    padding: 6px 10px;
+}
+
+@media (max-width: 700px) {
+    .menu-toggle {
+        display: block;
+        margin-left: auto;
+    }
+
+    .react-nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 12px;
+    }
+
+    .react-nav.menu-open {
+        display: flex;
+    }
+
+    .react-nav a {
+        width: 100%;
+        text-align: center;
     }
 }
